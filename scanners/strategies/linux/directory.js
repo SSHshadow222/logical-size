@@ -18,6 +18,10 @@ export class DirectoryStrategy extends BaseStrategy {
           const nextPath = join(path, entry);
           const child = scanner.scan(nextPath, { recursive: true });
 
+          if (child === null) {
+            return [size, children]
+          }
+
           children.push(child);
           size += child[2];
 

@@ -26,8 +26,14 @@ export class SymlinkStrategy extends BaseStrategy {
         return result;
       }
 
-      result[3] = scanner.scan(nextPath, { recursive: true });
-      result[2] += result[3][2];
+      const target = scanner.scan(nextPath, { recursive: true });
+
+      if (target === null) {
+        return result;
+      }
+
+      result[3] = target;
+      result[2] += target[2];
     }
 
     return result;
